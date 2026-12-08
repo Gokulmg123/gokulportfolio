@@ -1,0 +1,195 @@
+.bulb-switch {
+  --bulb-scale: 1;
+  position: absolute;
+  top: 0;
+  right: clamp(12px, 4vw, 64px);
+  z-index: 6;
+  width: 120px;
+  height: 260px;
+  transform: scale(var(--bulb-scale));
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+.bulb-switch__rig {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 120px;
+  height: 260px;
+}
+
+.bulb-switch__mount {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 6px;
+  margin-left: -14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0 0 3px 3px;
+  background: var(--surface-2);
+}
+
+.bulb-switch__wire {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 1px;
+  height: 96px;
+  margin-left: -0.5px;
+  background: linear-gradient(to bottom, var(--line-strong), var(--text-3));
+}
+
+.bulb-switch__glow {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  width: 160px;
+  height: 160px;
+  margin-left: -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bulb-glow) 0%, transparent 68%);
+  opacity: 0.16;
+  transition: opacity var(--dur-3) var(--ease);
+}
+
+.bulb-switch.is-on .bulb-switch__glow {
+  opacity: 0.82;
+}
+
+.bulb-switch.is-ready .bulb-switch__glow,
+.bulb-switch.is-flashing .bulb-switch__glow {
+  opacity: 1;
+}
+
+.bulb-switch__bulb {
+  position: absolute;
+  top: 102px;
+  left: 50%;
+  width: 64px;
+  height: 82px;
+  margin-left: -32px;
+  overflow: visible;
+}
+
+.bulb-switch__envelope {
+  transition:
+    stroke var(--dur-3) var(--ease),
+    opacity var(--dur-3) var(--ease);
+}
+
+.bulb-switch__filament {
+  transition:
+    stroke var(--dur-3) var(--ease),
+    filter var(--dur-3) var(--ease);
+}
+
+.bulb-switch.is-on .bulb-switch__envelope {
+  stroke: var(--accent);
+}
+
+.bulb-switch.is-on .bulb-switch__filament {
+  stroke: var(--accent-bright);
+  filter: drop-shadow(0 0 3px var(--bulb-glow));
+}
+
+.bulb-switch__cord {
+  position: absolute;
+  top: 184px;
+  left: 50%;
+  width: 1px;
+  height: 42px;
+  margin-left: -0.5px;
+}
+
+.bulb-switch__cord-line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--line-strong), var(--text-3));
+}
+
+.bulb-switch__handle {
+  position: absolute;
+  top: 226px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 22px;
+  height: 34px;
+  margin-left: -11px;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.bulb-switch.is-dragging .bulb-switch__handle {
+  cursor: grabbing;
+}
+
+.bulb-switch__handle-top {
+  width: 12px;
+  height: 8px;
+  border: 1px solid var(--bulb-outline);
+  border-radius: 3px 3px 1px 1px;
+  background: var(--bulb-base);
+}
+
+.bulb-switch__handle-grip {
+  width: 18px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--surface-2), var(--bg-raised), var(--surface-2));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  transition:
+    border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease);
+}
+
+.bulb-switch__handle:hover .bulb-switch__handle-grip,
+.bulb-switch__handle:focus-visible .bulb-switch__handle-grip,
+.bulb-switch.is-ready .bulb-switch__handle-grip {
+  border-color: var(--accent);
+}
+
+.bulb-switch__flash {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  z-index: 0;
+  width: 220px;
+  height: 220px;
+  margin-left: -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bulb-glow) 0%, transparent 70%);
+  opacity: 0;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+@media (max-width: 1040px) {
+  .bulb-switch {
+    --bulb-scale: 0.86;
+    right: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bulb-switch {
+    --bulb-scale: 0.72;
+    right: 2px;
+  }
+}
+
+@media (max-width: 400px) {
+  .bulb-switch {
+    --bulb-scale: 0.64;
+    right: 0;
+  }
+}

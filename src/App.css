@@ -1,86 +1,26 @@
-/* ===== APP.CSS ===== */
 #root {
   position: relative;
-  z-index: 1;
+  isolation: isolate;
 }
 
 .app {
   position: relative;
-}
-/* 🚀 GPU Acceleration */
-.achievement-card,
-.achievement-item,
-.section-title,
-.section-label,
-.project-card,
-.skill-card,
-.about__showcase-wrapper,
-.contact-card,
-.contact__form-wrapper {
-  will-change: transform, opacity;
-  transform: translateZ(0);
+  min-height: 100vh;
 }
 
-/* 📱 Smooth Mobile Enhancements */
-@media (max-width: 768px) {
-  .section-title {
-    margin-bottom: 30px !important;
-    font-size: 2.2rem !important;
-  }
-  .tech-label {
-    margin-bottom: 16px !important;
-  }
+main {
+  position: relative;
 }
 
-@media (max-width: 900px) {
-  .contact { 
-    padding-top: 100px;
-    padding-bottom: 120px;
-  }
-  .contact__layout { grid-template-columns: 1fr; gap: 48px; }
-  .contact__form-wrapper { padding: 32px 24px; }
-  .form-row { grid-template-columns: 1fr; }
-  .contact__tagline { text-align: center; margin-bottom: 32px; font-size: 1.1rem; }
-  .contact__cards { align-items: stretch; }
-  .contact__socials { justify-content: center; }
-  .section-title { text-align: center; margin-bottom: 40px !important; }
-  .section-label { justify-content: center; width: 100%; margin-bottom: 12px !important; }
-}
-
-@media (max-width: 480px) {
-  .contact { padding-bottom: 60px; }
-  .contact__form-wrapper { 
-    padding: 24px 16px; 
-    border-radius: 16px;
-  }
-  .contact__bg-text { display: none; }
-  .form-submit { padding: 14px 24px; font-size: 0.9rem; }
-  .contact-card { padding: 16px; gap: 12px; }
-  .contact-card__icon { width: 40px; height: 40px; font-size: 0.9rem; }
-  .contact-card__value { font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
-  .contact__footer { padding-top: 40px; margin-top: 60px; }
-
-/* 🕹️ Global Tech Accents */
-.app::before {
-  content: "";
+.scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 10001;
   width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-  opacity: 0.1;
-  z-index: 1000;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
   pointer-events: none;
-  animation: app-scan 15s linear infinite;
-}
-
-@keyframes app-scan {
-  from { top: -5%; }
-  to { top: 105%; }
-}
-
-[data-theme="light"] .app::before {
-  opacity: 0.05;
-}
 }

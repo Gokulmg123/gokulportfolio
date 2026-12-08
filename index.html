@@ -2,19 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/hobbiegif/monitor_18300003.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gokul MG — Developer Portfolio</title>
-  <meta name="description" content="Gokul MG — Full-Stack Developer & AI Enthusiast. Explore my projects, skills, and achievements." />
+  <title>Gokul MG — Full-Stack Developer & AI Engineer</title>
+  <meta name="description" content="Gokul MG — Full-Stack Developer, Flutter Engineer and AI enthusiast from Kerala. Explore selected deployments, the stack, and certifications." />
+  <meta name="theme-color" content="#0A0B0C" />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+        if (theme === 'light') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f0e9');
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <meta name="keywords" content="Gokul MG, developer, portfolio, full-stack, AI, Flutter, React, Python, Kerala" />
+  <meta property="og:title" content="Gokul MG — Developer Portfolio" />
+  <meta property="og:description" content="Full-stack developer and AI enthusiast building scalable applications and intelligent systems." />
+  <meta property="og:type" content="website" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <!-- Devicon Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
 </head>
 <body>
   <div id="root"></div>

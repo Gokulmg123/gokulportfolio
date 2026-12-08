@@ -1,248 +1,214 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight } from 'lucide-react';
+import SectionHead from '../components/SectionHead';
 import './Achievements.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const achievements = [
+const CERTIFICATES = [
   {
-    icon: '🏆',
-    title: 'District Winner YIP 5.0',
-    link: '/achievements/achivement 3.jpg.pdf',
-    org: 'KDISC',
-    desc: 'Won the District Level YIP 5.0 competition with our innovative project, showcasing problem-solving and technical excellence.',
+    year: '2025',
+    title: 'Flutter course',
+    org: 'simplilearn',
+    link: 'achievements/flutter certificate.pdf',
+  },
+  {
     year: '2024',
+    title: 'YIP 5.0 District Level Winner',
+    org: 'KDISC',
+    link: 'achievements/achivement 3.jpg.pdf',
   },
   {
-    icon: '💻',
-    title: 'Flutter Development',
-    link: '/achievements/flutter certificate.pdf',
-    org: 'Simplilearn',
-    desc: 'Successfully completed a Flutter development course, gaining practical experience in building cross-platform mobile applications.',
-    year: '2025',
-  },
-  {
-    icon: '💻',
-    title: 'Prompt Engineering',
-    link: '/achievements/CertificateOfCompletion_Introduction to Prompt Engineering for Generative AI.pdf',
-    org: 'LinkedIn',
-    desc: 'Completed a course on Prompt Engineering for Generative AI, learning to design, optimize, and evaluate prompts for better AI outputs.',
-    year: '2025',
-  },
-  {
-    icon: '🤖',
-    title: 'AI for All',
-    link: '/achievements/Gokul MG_AI_APPRECIATE_CERTIFICATE.png',
-    org: 'INTEL',
-    desc: 'Participated in recognition programs building a rapid prototype that won recognition from judges for innovation and execution.',
-    year: '2025',
-  },
-  {
-    icon: '🐍',
-    title: 'Python Course Completion',
+    year: '2023',
+    title: 'Python',
+    org: 'Guvi',
     link: '/achievements/achievement 1.jpg',
-    org: 'GUVI',
-    desc: 'Successfully completed an industry-relevant Python programming course by GUVI, gaining hands-on expertise and real-world skills.',
-    year: '2023',
   },
   {
-    icon: '🤖',
-    title: 'AI for India 2.0',
-    link: '/achievements/achivement 2.jpg',
-    org: 'GUVI',
-    desc: 'Successfully completed the "AI for India 2.0 course on GUVI", supported by Skill India, building a strong foundation in Artificial Intelligence.',
     year: '2023',
+    title: 'Ai for india',
+    org: 'Guvi',
+    link: '/achievements/achievement 2.jpg',
   },
-]; 
-
-const hobbies = [
-  { gif: '/hobbiegif/digital-art.gif', title: 'Designing UI', desc: 'Creating clean and modern interfaces' },
-  { gif: '/hobbiegif/headphones.gif', title: 'Music', desc: 'Listening & focusing with deep work playlists' },
-  { gif: '/hobbiegif/artificial-intelligence.gif', title: 'Learning Tech', desc: 'Exploring ML, AI & new tools' },
-  { gif: '/hobbiegif/game-console.gif', title: 'Gaming', desc: 'Strategy & problem-solving games' },
-  { gif: '/hobbiegif/creative.gif', title: 'Creative Thinking', desc: 'Turning ideas into real projects' },
+  
+  {
+    year: '2025',
+    title: 'Ai for all',
+    org: 'Intel',
+    link: 'achievements/Gokul MG_AI_APPRECIATE_CERTIFICATE.png',
+  },
+  {
+    year: '2025',
+    title: 'Introduction to prompt engineering',
+    org: 'Linkedin',
+    link: 'achievements/CertificateOfCompletion_Introduction to Prompt Engineering for Generative AI.pdf',
+  },
 ];
 
-export default function Achievements() {
-  const sectionRef = useRef(null);
-  const q = gsap.utils.selector(sectionRef);
+const HOBBIES = ['Reading', 'Cricket', 'Gaming', 'Travel', 'Music'];
 
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      // 1. Rolling Emoji Animation Logic
-      const rollSlot = (slot) => {
-        gsap.fromTo(slot, { y: '0%' }, { y: '-75%', duration: 1.5, ease: 'expo.inOut' });
-      };
-
-      const slots = q('.emoji-slot');
-      slots.forEach(slot => {
-        ScrollTrigger.create({
-          trigger: slot,
-          start: 'top 85%',
-          onEnter: () => rollSlot(slot)
-        });
-      });
-
-      q('.rolling-letter-wrap').forEach(wrap => {
-        wrap.addEventListener('mouseenter', () => rollSlot(wrap.querySelector('.emoji-slot')));
-      });
-
-      // 2. Timeline Animations
-      gsap.fromTo(q('.achievements__timeline::before'),
-        { scaleY: 0, transformOrigin: 'top center' },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.achievements__timeline',
-            start: 'top 60%',
-            end: 'bottom 80%',
-            scrub: true,
-          }
-        }
-      );
-
-      const items = q('.achievement-item');
-      items.forEach((item, index) => {
-        const isLeft = index % 2 === 0;
-        const card = item.querySelector('.achievement-card');
-        const dot = item.querySelector('.achievement-dot');
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 85%',
-          }
-        });
-
-        tl.fromTo(dot,
-          { scale: 0, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }
-        )
-        .fromTo(card,
-          { x: isLeft ? -40 : 40, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
-          '-=0.2'
-        );
-      });
-
-      // 3. Hobbies Animation
-      gsap.fromTo(q('.hobby-card'),
-        { opacity: 0, y: 30, scale: 0.95 },
-        { 
-          opacity: 1, y: 0, scale: 1, 
-          stagger: 0.1, duration: 0.8, 
-          ease: 'back.out(1.4)',
-          scrollTrigger: { trigger: '.achievements__hobbies-grid', start: 'top 85%' }
-        }
-      );
-
-      // Global Section Reveal
-      gsap.fromTo(q('.section-title'),
-        { opacity: 0, y: 50, skewX: -10 },
-        { 
-          opacity: 1, y: 0, skewX: 0, 
-          duration: 1.2, 
-          ease: 'expo.out',
-          scrollTrigger: { trigger: q('.section-title'), start: 'top 85%' }
-        }
-      );
-
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [q]);
-
+function HobbyIcon({ name }) {
+  switch (name) {
+    case 'Reading':
   return (
-    <section id="achievements" className="achievements" ref={sectionRef}>
-      <div className="section-hud section-hud--top" />
-      <div className="section-hud--corners" />
+    <svg className="hobby-icon hobby-icon--reading" viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse className="hi-shadow" cx="32" cy="53" rx="15" ry="2" />
+
+      <g className="hi-book">
+        {/* Book cover */}
+        <path
+          className="hi-cover"
+          d="M32 24 C26 18 17 18 12 21 V43 C19 40 26 41 32 47 C38 41 45 40 52 43 V21 C47 18 38 18 32 24Z"
+        />
+
+        {/* Book spine */}
+        <path className="hi-accent hi-spine" d="M32 24 V47" />
+
+        {/* Left pages */}
+        <g className="hi-page hi-page--left">
+          <path className="hi-faint" d="M17 27 C21 26 25 27 28 30 M17 33 C21 32 25 33 28 36" />
+        </g>
+
+        {/* Right pages */}
+        <g className="hi-page hi-page--right">
+          <path className="hi-faint" d="M47 27 C43 26 39 27 36 30 M47 33 C43 32 39 33 36 36" />
+        </g>
+      </g>
+
+      {/* Floating reading sparkles */}
+      <g className="hi-sparkles">
+        <path className="hi-accent" d="M15 13 V18 M12.5 15.5 H17.5" />
+        <path className="hi-faint" d="M49 12 V16 M47 14 H51" />
+      </g>
+
+      <line className="hi-faint" x1="14" y1="53" x2="50" y2="53" />
+    </svg>
+  );
+    case 'Cricket':
+      return (
+        <svg className="hobby-icon hobby-icon--cricket" viewBox="0 0 64 64" aria-hidden="true">
+          <line className="hi-faint" x1="13" y1="52" x2="51" y2="52" />
+          <g className="hi-bat">
+            <line x1="45" y1="10" x2="41" y2="23" />
+            <rect x="36.5" y="21" width="9" height="30" rx="3" />
+          </g>
+          <circle className="hi-fill-accent hi-ball" cx="16" cy="36" r="4" />
+        </svg>
+      );
+    case 'Gaming':
+      return (
+        <svg className="hobby-icon hobby-icon--gaming" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="22" width="52" height="24" rx="12" />
+          <path d="M19 34h7M22.5 30.5v7" />
+          <circle className="hi-fill-accent hi-btn hi-btn--a" cx="42" cy="30" r="2.6" />
+          <circle className="hi-fill-accent hi-btn hi-btn--b" cx="48" cy="37" r="2.6" />
+        </svg>
+      );
+    case 'Travel':
+      return (
+        <svg className="hobby-icon hobby-icon--travel" viewBox="0 0 64 64" aria-hidden="true">
+          <path className="hi-faint hi-trail" d="M8 49c11-1 20-4 28-9" strokeDasharray="2 4" />
+          <g className="hi-plane">
+            <path className="hi-accent" d="M22 40l32-24-11 32-6.5-12z" />
+            <path d="M36.5 36L44 32" />
+          </g>
+        </svg>
+      );
+    case 'Music':
+      return (
+        <svg className="hobby-icon hobby-icon--music" viewBox="0 0 64 64" aria-hidden="true">
+          <g className="hi-radio">
+            <rect x="8" y="27" width="30" height="21" rx="3" />
+            <circle cx="19" cy="37.5" r="6" />
+            <circle className="hi-fill-accent" cx="19" cy="37.5" r="1.6" />
+            <line className="hi-faint" x1="31" y1="32.5" x2="35" y2="32.5" />
+            <line className="hi-faint" x1="31" y1="37" x2="35" y2="37" />
+            <line className="hi-faint" x1="31" y1="41.5" x2="35" y2="41.5" />
+            <line x1="35" y1="27" x2="41" y2="17" />
+          </g>
+          <g className="hi-waves">
+            <path d="M44 33c2.5 2 2.5 6 0 8" />
+            <path d="M49 30c4 4 4 10 0 14" />
+          </g>
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+export default function Achievements() {
+  return (
+    <section
+      id="achievements"
+      className="section achievements"
+      aria-labelledby="achievements-title"
+    >
       <div className="container">
-        <div className="achievements__header">
-          <div className="section-label" style={{ justifyContent: 'center' }}>Recognition</div>
-          <h2 className="section-title">
-            Milest<span className="rolling-letter-wrap">
-              <span className="rolling-letter">
-                <div className="emoji-slot"><span>o</span><span>🏆</span><span>🔹</span><span>💎</span></div>
-              </span>
-            </span>nes &amp; <span className="gradient-text">Achievements</span>
-          </h2>
-          <p className="achievements__subtitle">
-            A journey of growth, learning, and building things that matter
-          </p>
-        </div>
+        <SectionHead
+          id="achievements-title"
+          label="credentials"
+          title="Certifications & recognition"
+          note="Six verified programs across AI, web, and data."
+        />
 
-        <div className="achievements__timeline">
-          {achievements.map((item, idx) => (
-            <div className="achievement-item" key={idx}>
-              {idx % 2 === 0 ? (
-                <>
-                  <div className="achievement-card">
-                    <div className="achievement-card__icon">{item.icon}</div>
-                    <div className="achievement-card__header">
-                      <div className="achievement-card__title">
-                        {item.link ? (
-                          <a href={item.link} target="_blank" rel="noopener noreferrer" className="achievement-link">
-                            {item.title} <i className="fas fa-external-link-alt" />
-                          </a>
-                        ) : item.title}
-                      </div>
-                      <span className="achievement-card__year">{item.year}</span>
-                    </div>
-                    <div className="achievement-card__org">{item.org}</div>
-                    <div className="achievement-card__desc">{item.desc}</div>
-                  </div>
-                  <div className="achievement-dot-col">
-                    <div className="achievement-dot" />
-                  </div>
-                  <div className="achievement-spacer" />
-                </>
-              ) : (
-                <>
-                  <div className="achievement-spacer" />
-                  <div className="achievement-dot-col">
-                    <div className="achievement-dot" />
-                  </div>
-                  <div className="achievement-card">
-                    <div className="achievement-card__icon">{item.icon}</div>
-                    <div className="achievement-card__header">
-                      <div className="achievement-card__title">
-                        {item.link ? (
-                          <a href={item.link} target="_blank" rel="noopener noreferrer" className="achievement-link">
-                            {item.title} <i className="fas fa-external-link-alt" />
-                          </a>
-                        ) : item.title}
-                      </div>
-                      <span className="achievement-card__year">{item.year}</span>
-                    </div>
-                    <div className="achievement-card__org">{item.org}</div>
-                    <div className="achievement-card__desc">{item.desc}</div>
-                  </div>
-                </>
-              )}
-            </div>
-          ))}
-        </div>
+        <ul className="credentials" data-reveal-group>
+          {CERTIFICATES.map((item) => {
+            const content = (
+              <>
+                <span className="credential__year">{item.year}</span>
+                <span className="credential__main">
+                  <span className="credential__title">{item.title}</span>
+                  <span className="credential__org">{item.org}</span>
+                </span>
+                {item.note ? (
+                  <span className="credential__note">{item.note}</span>
+                ) : (
+                  <ArrowUpRight
+                    className="credential__icon"
+                    size={16}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                )}
+              </>
+            );
 
-        <div className="achievements__hobbies">
-          <div className="skills__header" style={{ marginTop: '120px', marginBottom: '60px' }}>
-            <div className="section-label" style={{ justifyContent: 'center' }}>LIFESTYLE</div>
-            <h3 className="section-title">Beyond <span className="gradient-text">Code</span> 💡</h3>
+            return (
+              <li key={item.title} data-reveal-item>
+                {item.link ? (
+                  <a
+                    className="credential"
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className="credential credential--static">{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="beyond" data-reveal>
+          <div className="beyond__head">
+            <span className="label">off the clock</span>
+            <p>When I&apos;m not building, you&apos;ll find me here.</p>
           </div>
 
-          <div className="achievements__hobbies-grid">
-            {hobbies.map((hobby, idx) => (
-              <div className="hobby-card" key={idx}>
-                <div className="hobby-card__icon">
-                  <img src={hobby.gif} alt={hobby.title} />
-                </div>
-                <div className="hobby-card__title">{hobby.title}</div>
-                <div className="hobby-card__desc">{hobby.desc}</div>
-                <div className="hobby-card__decoration" />
-              </div>
+          <ul className="beyond__list">
+            {HOBBIES.map((hobby, index) => (
+              <li key={hobby}>
+                <span className="beyond__num">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="beyond__visual">
+                  <HobbyIcon name={hobby} />
+                </span>
+                <span className="beyond__name">{hobby}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
